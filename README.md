@@ -1,13 +1,18 @@
 # Tara Hayes, Realtor — Knoxville & East Tennessee
 
+**Official website: [tarahayesrealtor.com](https://tarahayesrealtor.com/)**
+
+Tara Hayes is a Knoxville Realtor with H2 Home Group at Realty Executives Associates, helping buyers and sellers across Knoxville, Farragut, Hardin Valley, West Knoxville, Maryville and East Tennessee. Visit [tarahayesrealtor.com](https://tarahayesrealtor.com/) for listings, area guides, home valuations and contact info.
+
+This repository holds the source code for the website, built and maintained by [Knoxline Systems](https://www.knoxlinesystems.com/).
+
+---
+
+## Maintenance notes
+
 Jekyll static site deployed via **GitHub Actions** (same architecture as Britney's & Karen's sites).
 ~46 pages: home (video hero), about, reviews, contact, search, valuation, 10 service pages,
 30 area pages, blog — plus an auto-publishing blog calendar.
-
-## ⚙️ ONE-TIME SETUP (required before the site goes live)
-In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.
-The first push triggers `deploy-pages.yml`; the site lands at
-`https://westyn3.github.io/tara-hayes-realtor/`.
 
 ## How the blog auto-publishes
 - Posts live in `_posts/`, dated every **Friday from Oct 23, 2026 → Jan 1, 2027** (11 posts).
@@ -15,13 +20,6 @@ The first push triggers `deploy-pages.yml`; the site lands at
 - `.github/workflows/publish-scheduled-posts.yml` rebuilds and redeploys the site daily
   (two UTC crons for redundancy) — each run publishes whatever has become due. No manual steps.
 - Homepage and `/blog.html` list posts automatically; `sitemap.xml` and `feed.xml` update themselves.
-
-## Domain cutover (when the new domain is picked)
-1. In `_config.yml`: set `url:` to the new domain, `baseurl:` to `""`.
-2. Add a `CNAME` file containing the bare domain; configure DNS (A records / CNAME → GitHub Pages).
-3. Settings → Pages → Custom domain + Enforce HTTPS.
-4. Update the GBP website link, GSC domain property, and re-submit `sitemap.xml`.
-Everything else (canonicals, OG, schema, sitemap, feed) flows from those two config lines.
 
 ## Fill-ins before/at launch
 - **Formspree:** replace `REPLACE_FORM_ID` in `contact.html` and `home-valuation.html`.
