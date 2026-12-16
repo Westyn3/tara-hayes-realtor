@@ -6,9 +6,10 @@ name: Publish scheduled posts
 
 on:
   schedule:
-    # UTC. Two runs a day for redundancy; each simply builds whatever is due.
-    - cron: '5 12 * * *'
-    - cron: '5 13 * * *'
+    # UTC. GitHub often starts scheduled runs many hours late (up to ~20h in Dec 2026),
+    # so build every 2 hours; whichever run lands first after a post's date and time
+    # publishes it. Each build only publishes what is due, so extra runs are harmless.
+    - cron: '17 */2 * * *'
   workflow_dispatch:
 
 permissions:
